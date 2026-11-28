@@ -54,30 +54,68 @@ body{
 }
 
 .box{
+  position:relative;
   width:100%;
   min-height:100%;
-  /* YENİ: Sidebar menüsü ile aynı koyu cam arka planı eklendi */
-  background: linear-gradient(150deg, rgba(20, 20, 25, 0.85) 0%, rgba(25, 25, 30, 0.82) 50%, rgba(15, 15, 20, 0.88) 100%);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
+  /* White frosted glass background */
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(246, 248, 252, 0.72) 50%,
+    rgba(255, 255, 255, 0.86) 100%
+  );
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
   padding:16px 20px; 
   border-radius:0; 
-  box-shadow:none; 
-  border: 1px solid rgba(255, 255, 255, 0.05); 
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.75); 
   overflow:hidden;
-  color:#fff;
+  color:#111;
   display:flex;
   flex-direction:column;
   justify-content:center; 
 }
 
-h2{ text-align:center; margin:0 0 9px; font-size:22px; }
+/* Subtle diagonal glass reflection sheen */
+.box::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.12) 38%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  pointer-events:none;
+  z-index:0;
+}
+
+.box > *{
+  position:relative;
+  z-index:1;
+}
+
+h2{
+  text-align:center;
+  margin:0 0 9px;
+  font-size:22px;
+  color:#111;
+}
 
 .imgWrap{
-  border:1px solid #2a2a3a;
+  border:1px solid rgba(255, 255, 255, 0.9);
   border-radius:16px;
   overflow:hidden;
-  background:#0f0f16;
+  background:rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.10),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
   position:relative;
   display:flex;
   align-items:center;
@@ -120,37 +158,44 @@ img.show{ opacity:1; }
   cursor:pointer;
   width:100%;
   max-width:230px;
-  box-shadow:0 10px 25px rgba(0,0,0,.45);
-  transition:.25s;
+  transition:.2s ease;
   position:relative;
   overflow:hidden;
 }
 
 #spinBtn{
-  background: radial-gradient(120% 120% at 30% 20%, #ffffff 0%, #efefef 45%, #d9d9d9 100%);
-  color:#111;
-  border: 1px solid rgba(0,0,0,.18);
+  background:#ffffff;
+  color:#111111;
+  border:1px solid rgba(0, 0, 0, 0.12);
+  box-shadow:0 8px 20px rgba(0, 0, 0, 0.22);
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:10px;
+  gap:8px;
   letter-spacing:1px;
   text-transform:uppercase;
-  padding: 10px 16px;
+  padding:10px 16px;
 }
-#spinBtn:disabled{ opacity:.6; cursor:not-allowed; transform:none; }
+
+#spinBtn:disabled{ opacity:.55; cursor:not-allowed; transform:none; }
 
 #spinBtn:hover{
-  transform: translateY(-1px) scale(1.01);
-  box-shadow:0 16px 40px rgba(0,0,0,.55);
+  background:#f5f5f5;
+  transform:translateY(-1px);
+  box-shadow:0 12px 26px rgba(0, 0, 0, 0.26);
+}
+
+#spinBtn:active{
+  transform:translateY(1px);
+  box-shadow:0 4px 10px rgba(0, 0, 0, 0.20);
 }
 
 .spinWheel{
-  width:30px;
-  height:30px;
+  width:20px;
+  height:20px;
   border-radius:999px;
   position:relative;
-  flex:0 0 30px;
+  flex:0 0 20px;
   background:
     conic-gradient(
       from 0deg,
@@ -161,10 +206,9 @@ img.show{ opacity:1; }
       #111 288deg 306deg, #f2f2f2 306deg 324deg, #111 324deg 342deg, #111 342deg 360deg
     );
   box-shadow:
-    inset 0 0 0 2px rgba(0,0,0,.18),
-    inset 0 2px 0 rgba(255,255,255,.75),
-    inset 0 -2px 0 rgba(0,0,0,.08),
-    0 8px 18px rgba(0,0,0,.22);
+    inset 0 0 0 1.5px rgba(0,0,0,.18),
+    inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 -1px 0 rgba(0,0,0,.10);
   animation: wheelIdle 1.4s linear infinite;
   transform-origin:50% 50%;
 }
@@ -172,25 +216,25 @@ img.show{ opacity:1; }
 .spinWheel::before{
   content:"";
   position:absolute;
-  inset:7px;
+  inset:5px;
   border-radius:999px;
   background: radial-gradient(circle at 30% 25%, #ffffff 0%, #d8d8d8 45%, #bcbcbc 100%);
   box-shadow:
-    inset 0 0 0 2px rgba(0,0,0,.10),
-    0 0 0 2px rgba(255,255,255,.35);
+    inset 0 0 0 1.5px rgba(0,0,0,.10),
+    0 0 0 1.5px rgba(255,255,255,.35);
 }
 
 .spinWheel::after{
   content:"";
   position:absolute;
-  top:-4px;
+  top:-3px;
   left:50%;
   transform:translateX(-50%);
-  width:0;height:0;
-  border-left:5px solid transparent;
-  border-right:5px solid transparent;
-  border-bottom:8px solid rgba(0,0,0,.85);
-  filter: drop-shadow(0 2px 1px rgba(0,0,0,.15));
+  width:0;
+  height:0;
+  border-left:3.5px solid transparent;
+  border-right:3.5px solid transparent;
+  border-bottom:6px solid #111111;
 }
 
 #spinBtn.isSpinning .spinWheel{
@@ -203,7 +247,7 @@ img.show{ opacity:1; }
 .subscribe{
   margin-top:10px; 
   font-size:12px;
-  color:#bbb;
+  color:#444;
   text-align:center;
   line-height:1.4;
   max-width: 420px;
@@ -217,7 +261,7 @@ form{ margin-top:10px; width: 100%; max-width: 420px; margin-left: auto; margin-
   display:block;
   font-size:12px;
   font-weight:600;
-  color:#ddd;
+  color:#222;
   margin-bottom:4px;
   text-align:left;
 }
@@ -226,14 +270,23 @@ input{
   width:100%;
   padding:9px 14px; 
   border-radius:10px;
-  border:none;
+  border:1px solid rgba(0, 0, 0, 0.14);
+  background:rgba(255, 255, 255, 0.85);
+  color:#111;
   font-size:14.5px;
   outline:none;
+  box-shadow:inset 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition:border-color .2s ease, background .2s ease;
+}
+
+input:focus{
+  border-color:rgba(0, 0, 0, 0.35);
+  background:rgba(255, 255, 255, 0.98);
 }
 
 .kirjaudu{
   width:100%;
-  padding:9px 14px; 
+  padding:10px 14px; 
   border-radius:10px;
   margin-top:7px; 
   font-weight:700;
@@ -241,47 +294,22 @@ input{
   letter-spacing:.8px;
   text-transform:uppercase;
   color:#ffffff;
+  background:#000000;
+  border:none;
   cursor:pointer;
-  position:relative;
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.22);
-  background:linear-gradient(
-    135deg,
-    rgba(255,255,255,.28) 0%,
-    rgba(255,255,255,.08) 45%,
-    rgba(255,255,255,.14) 100%
-  );
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.7),
-    inset 0 -1px 1px rgba(0,0,0,.25),
-    0 5px 14px rgba(0,0,0,.45);
-  transition:all .3s ease;
-  text-shadow:0 1px 2px rgba(0,0,0,.5);
+  box-shadow:0 6px 16px rgba(0, 0, 0, 0.20);
+  transition:all .2s ease;
 }
 
 .kirjaudu:hover{
-  background:linear-gradient(
-    135deg,
-    rgba(255,255,255,.36) 0%,
-    rgba(255,255,255,.12) 45%,
-    rgba(255,255,255,.20) 100%
-  );
-  border-color:rgba(255,255,255,.38);
-  box-shadow:
-    inset 0 1px 2px rgba(255,255,255,.9),
-    inset 0 -1px 1px rgba(0,0,0,.3),
-    0 8px 18px rgba(255,255,255,.15),
-    0 5px 14px rgba(0,0,0,.5);
+  background:#111111;
   transform:translateY(-1px);
+  box-shadow:0 10px 22px rgba(0, 0, 0, 0.26);
 }
 
 .kirjaudu:active{
   transform:translateY(1px);
-  box-shadow:
-    inset 0 1px 2px rgba(0,0,0,.3),
-    0 2px 8px rgba(0,0,0,.4);
+  box-shadow:0 3px 8px rgba(0, 0, 0, 0.20);
 }
 
 .kirjaudu:disabled{
@@ -293,7 +321,7 @@ input{
 .status{
   margin-top:6px;
   font-size:12px;
-  color:#bbb;
+  color:#555;
   min-height:14px;
   text-align:center;
 }
@@ -301,7 +329,7 @@ input{
 #centerStatusOverlay{
   position: absolute;
   inset: 0;
-  background: rgba(15, 15, 25, 0.65);
+  background: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   display: flex;
@@ -319,15 +347,15 @@ input{
 }
 
 .statusBox{
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 247, 252, 0.82) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   padding: 22px 32px;
   border-radius: 16px;
   box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.4),
-    0 20px 40px rgba(0, 0, 0, 0.65);
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    0 18px 36px rgba(0, 0, 0, 0.14);
   text-align: center;
-  color: #fff;
+  color: #111;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.8px;
@@ -336,9 +364,9 @@ input{
 }
 
 .statusBox.error {
-  border-color: rgba(234, 67, 53, 0.6);
-  background: linear-gradient(135deg, rgba(234, 67, 53, 0.25) 0%, rgba(20, 20, 32, 0.85) 100%);
-  color: #ff8b85;
+  border-color: rgba(220, 38, 38, 0.45);
+  background: linear-gradient(135deg, rgba(254, 226, 226, 0.94) 0%, rgba(255, 241, 242, 0.88) 100%);
+  color: #b91c1c;
 }
 
 canvas{

@@ -542,9 +542,13 @@ emailForm.addEventListener("submit", async (e) => {
     const result = await response.json();
 
     if (result.ok) {
-      // Başarılı kayıt
+      // Başarılı kayıt — unlock Inky Drops on parent site
       statusEl.textContent = "Liittynyt ✅.";
       centerStatusText.textContent = "Liittynyt ✅";
+
+      try {
+        window.parent.postMessage({ action: "spinwheelSubscribed" }, "*");
+      } catch (err) {}
 
       setTimeout(() => {
         try {
@@ -554,10 +558,14 @@ emailForm.addEventListener("submit", async (e) => {
       }, 1200);
 
     } else if (result.error === "already_registered") {
-      // Zaten kayıtlı uyarısı
+      // Zaten kayıtlı uyarısı — unlock Inky Drops on parent site
       submitBtn.disabled = false;
       centerStatusText.textContent = "Hienoa, olet jo rekisteröitynyt! 🎉";
       centerStatusText.classList.remove("error");
+
+      try {
+        window.parent.postMessage({ action: "spinwheelSubscribed" }, "*");
+      } catch (err) {}
 
       setTimeout(() => {
         centerStatusOverlay.classList.remove("show");
